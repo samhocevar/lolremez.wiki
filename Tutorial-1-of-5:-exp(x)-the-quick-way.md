@@ -78,6 +78,7 @@ It can be verified on the following error curve:
 
 You should now be all set up for your own minimax polynomial computation!
 
-Please report any trouble you may have had with this document to sam@hocevar.net. You may then carry on to the next section: [wiki:doc/maths/remez/tutorial-relative-error switching to relative error].
+Please report any trouble you may have had with this document to sam@hocevar.net. You may then carry on to the next section: [[switching to relative error|Tutorial-2-of-5:-switching-to-relative-error]].
 
-[f1]: http://mathurl.com/yatkdhoe.png
+[f1]: http://mathurl.com/yatkdhoe.png "\max_{x \in [a,b]}{\big\vert f(x) - P(x)\big\vert} = E"
+
