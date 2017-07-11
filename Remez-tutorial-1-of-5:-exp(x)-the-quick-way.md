@@ -1,12 +1,10 @@
 This is a hands-on example of the Lol Remez toolkit.
 
-In this section we are going to approximate the *exp(x)* function on [-1,1] using a polynomial.
+In this section we are going to approximate the *exp(x)* function on *[-1,1]* using a polynomial.
 
 ## Getting started
 
-If you do not have the full Lol Engine source code, download and unpack the latest [wiki:oss/lolremez LolRemez] tarball.
-
-The file you should edit is `remez.cpp`.
+This tutorial will assume that you successfully downloaded and built LolRemez from source, and have a `lolremez` or `lolremez.exe` executable ready.
 
 ## What does Remez do?
 
@@ -68,13 +66,13 @@ Adding the `--stats` flag will show timing information as well as the final maxi
 
 Plotting the real exponential function and our `fastexp` function gives the following curves:
 
-[[Image(fastexp.png, nolink)]]
+[[images/fastexp.png]]
 
 The curves are undistinguishable. Actually they differ by no more than 5.46668e-4, which is the value the `lolremez` output gave.
 
 It can be verified on the following error curve:
 
-[[Image(fastexp-error.png, nolink)]]
+[[images/fastexp-error.png]]
 
 ## Conclusion
 
