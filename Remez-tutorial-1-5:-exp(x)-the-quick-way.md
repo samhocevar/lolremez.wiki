@@ -1,5 +1,3 @@
-# Remez tutorial 1/5: exp(x) the quick way
-
 This is a hands-on example of the Lol Remez toolkit.
 
 In this section we are going to approximate the *exp(x)* function on [-1,1] using a polynomial.
