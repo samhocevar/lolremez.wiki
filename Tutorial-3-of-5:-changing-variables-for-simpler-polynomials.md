@@ -43,8 +43,7 @@ That’s it! We have our minimax equation, and we can feed it to `lolremez`.
 ## Invocation
 
 ```sh
-lolremez -d 4 -r 1e-50:2.467401100272339654708622749968 \
-         "sin(sqrt(x))/sqrt(x)" "1/sqrt(x)"
+lolremez -d 4 -r 1e-50:pi*pi/4 "sin(sqrt(x))/sqrt(x)" "1/sqrt(x)"
 ```
 
 **Note**: since *f* is not defined at zero, we simply reduce the range to *[1e-50; π²/4]* instead of *[0; π²/4]*.

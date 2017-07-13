@@ -39,7 +39,7 @@ Once again, we get a form suitable for the Remez algorithm.
 ## Invocation
 
 ```sh
-lolremez -d 3 -r 1e-50:2.467401100272339654708622749968 "(sin(sqrt(x))-sqrt(x))/(x*sqrt(x))" "1/(x*sqrt(x))"
+lolremez -d 3 -r "1e-50:pi*pi/4" "(sin(sqrt(x))-sqrt(x))/(x*sqrt(x))" "1/(x*sqrt(x))"
 ```
 
 Only *f* and *g* changed here, as well as the polynomial degree. The rest is the same as in the previous section.
