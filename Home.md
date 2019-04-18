@@ -6,3 +6,6 @@ The Lol Remez tutorial:
   1. [[fixing lower-order parameters|Tutorial-4-of-5:-fixing-lower-order-parameters]]
   1. [[additional tips|Tutorial-5-of-5:-additional-tips]]
 
+Additional documentation:
+
+  1. [[implementation details|Implementation details]]
