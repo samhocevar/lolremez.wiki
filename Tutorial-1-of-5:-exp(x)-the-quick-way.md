@@ -10,7 +10,8 @@ This tutorial will assume that you successfully downloaded and built LolRemez fr
 
 Given a function *f* and a range *[a,b]*, the Remez algorithm looks for the polynomial *P(x)* that minimises the following error value *E*:
 
-![f1]
+<img src="https://render.githubusercontent.com/render/math?math={             \max_{x \in [a,b]}{\big\vert f(x) - P(x)\big\vert} = E}#gh-light-mode-only">
+<img src="https://render.githubusercontent.com/render/math?math={\color{white}\max_{x \in [a,b]}{\big\vert f(x) - P(x)\big\vert} = E}#gh-dark-mode-only">
 
 Note that *E* is not a parameter. It is a value that the algorithm computes together with the polynomial. Though we will see ways to fine-tune the error, a general rule is: if you want a smaller error, ask for a polynomial of higher degree.
 
@@ -79,6 +80,3 @@ It can be verified on the following error curve:
 You should now be all set up for your own minimax polynomial computation!
 
 Please report any trouble you may have had with this document to sam@hocevar.net. You may then carry on to the next section: [[switching to relative error|Tutorial-2-of-5:-switching-to-relative-error]].
-
-[f1]: http://mathurl.com/yatkdhoe.png "\max_{x \in [a,b]}{\big\vert f(x) - P(x)\big\vert} = E"
-
