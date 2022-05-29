@@ -10,8 +10,7 @@ This tutorial will assume that you successfully downloaded and built LolRemez fr
 
 Given a function *f* and a range *[a,b]*, the Remez algorithm looks for the polynomial *P(x)* that minimises the following error value *E*:
 
-<img src="https://render.githubusercontent.com/render/math?math={             \max_{x \in [a,b]}{\big\vert f(x) - P(x)\big\vert} = E}#gh-light-mode-only">
-<img src="https://render.githubusercontent.com/render/math?math={\color{white}\max_{x \in [a,b]}{\big\vert f(x) - P(x)\big\vert} = E}#gh-dark-mode-only">
+$$\max_{x \in [a,b]}{\big\vert f(x) - P(x)\big\vert} = E$$
 
 Note that *E* is not a parameter. It is a value that the algorithm computes together with the polynomial. Though we will see ways to fine-tune the error, a general rule is: if you want a smaller error, ask for a polynomial of higher degree.
 
