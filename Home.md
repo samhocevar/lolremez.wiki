@@ -8,4 +8,4 @@ The Lol Remez tutorial:
 
 Additional documentation:
 
-  1. [[implementation details|Implementation details]]
+  - [[implementation details|Implementation details]]
