@@ -87,11 +87,3 @@ Again, the error curves match almost perfectly. It means that the odd coefficien
 You should now be able to give hints to the Remez solver through changes of variables, and find polynomials with fewer constants!
 
 Please report any trouble you may have had with this document to sam@hocevar.net. You may then carry on to the next section: [[fixing lower-order parameters|Tutorial-4-of-5:-fixing-lower-order-parameters]].
-
-[f1]: http://mathurl.com/y9e9aln9.png ""
-[f2]: http://mathurl.com/y7blhuqf.png ""
-[f3]: http://mathurl.com/y8m5f9em.png ""
-[f4]: http://mathurl.com/y9trlorm.png ""
-[f5]: http://mathurl.com/y8hnmndl.png ""
-[f6]: http://mathurl.com/ydxyrfu9.png ""
-
