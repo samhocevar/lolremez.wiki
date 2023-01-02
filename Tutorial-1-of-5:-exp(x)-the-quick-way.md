@@ -1,6 +1,6 @@
 This is a hands-on example of the Lol Remez toolkit.
 
-In this section we are going to approximate the *exp(x)* function on *[-1,1]* using a polynomial.
+In this section we are going to approximate the $e^{x}$ function on $\[-1,1\]$ using a polynomial.
 
 ## Getting started
 
@@ -8,23 +8,23 @@ This tutorial will assume that you successfully downloaded and built LolRemez fr
 
 ## What does Remez do?
 
-Given a function *f* and a range *[a,b]*, the Remez algorithm looks for the polynomial *P(x)* that minimises the following error value *E*:
+Given a function $f$ and a range $\[a,b\]$, the Remez algorithm looks for the polynomial $P(x)$ that minimises the following error value $E$:
 
 $$\max_{x \in [a,b]}{\big\vert f(x) - P(x)\big\vert} = E$$
 
-Note that *E* is not a parameter. It is a value that the algorithm computes together with the polynomial. Though we will see ways to fine-tune the error, a general rule is: if you want a smaller error, ask for a polynomial of higher degree.
+Note that $E$ is not a parameter. It is a value that the algorithm computes together with the polynomial. Though we will see ways to fine-tune the error, a general rule is: if you want a smaller error, ask for a polynomial of higher degree.
 
 ## Invocation
 
 ```sh
-lolremez -d 4 -r -1:1 "exp(x)"
+lolremez --degree 4 --range -1:1 "exp(x)"
 ```
 
 What does this mean?
 
  * `exp(x)` is the function we want to approximate.
- * `-d 4` asks for a **4th-degree polynomial**.
- * `-r -1:1` runs the solver on the **[-1,1] range**.
+ * `--degree 4` asks for a **4th-degree polynomial**.
+ * `--range -1:1` runs the solver on the $\[-1,1]\$ **range**.
 
 After all the iterations the output should look like this:
 
