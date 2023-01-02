@@ -1,6 +1,6 @@
-In the [[previous section|Tutorial-3-of-5:-changing-variables-for-simpler-polynomials]], we took advantage of the symmetry of *sin(x)* to build the following minimax expression:
+In the [[previous section|Tutorial-3-of-5:-changing-variables-for-simpler-polynomials]], we took advantage of the symmetry of $\sin(x)$ to build the following minimax expression:
 
-![f1]
+$$\max_{y \in [0, \pi^2/4]}{\dfrac{\bigg\lvert\dfrac{\sin(\sqrt{y})}{\sqrt{y}} - Q(y)\bigg\rvert}{\dfrac{1}{|\sqrt{y}|}}} = E$$
 
 Leading to the following coefficient, amongst others:
 
@@ -26,23 +26,23 @@ Duh. Pretty bad, actually. Maximum error is about 10 times worse.
 
 ## The clever way
 
-The clever way involves some more maths. Instead of looking for polynomial *Q(y)* and setting *Q(0) = 1* manually, we rewrite *Q* as *Q(y) = 1 + yR(y)* and search instead for *R*:
+The clever way involves some more maths. Instead of looking for polynomial $Q(y)$ and setting $Q(0) = 1$ manually, we rewrite $Q$ as $Q(y) = 1 + yR(y)$ and search instead for $R$:
 
-![f2]
+$$\max_{y \in [0, \pi^2/4]}{\dfrac{\bigg\lvert\dfrac{\sin(\sqrt{y})}{\sqrt{y}} - 1 - yR(y)\bigg\rvert}{\dfrac{1}{|\sqrt{y}|}}} = E$$
 
-Dividing by *y* up and down gives:
+Dividing numerator and denominator by $y$ gives:
 
-![f3]
+$$\max_{y \in [0, \pi^2/4]}{\dfrac{\bigg\lvert\dfrac{\sin(\sqrt{y})-\sqrt{y}}{y\sqrt{y}} - R(y)\bigg\rvert}{\dfrac{1}{|y\sqrt{y}|}}} = E$$
 
 Once again, we get a form suitable for the Remez algorithm.
 
 ## Invocation
 
 ```sh
-lolremez -d 3 -r "1e-50:pi*pi/4" "(sin(sqrt(x))-sqrt(x))/(x*sqrt(x))" "1/(x*sqrt(x))"
+lolremez --degree 3 --range "1e-50:pi*pi/4" "(sin(sqrt(x))-sqrt(x))/(x*sqrt(x))" "1/(x*sqrt(x))"
 ```
 
-Only *f* and *g* changed here, as well as the polynomial degree. The rest is the same as in the previous section.
+Only $f$ and $g$ changed here, as well as the polynomial degree. The rest is the same as in the previous section.
 
 After all the iterations the output should be as follows:
 
@@ -82,8 +82,3 @@ Excellent! The loss of precision is clearly not as bad as before, and we need to
 You should now be able to fix lower-order coefficients in the minimax polynomial for possible performance improvements.
 
 Please report any trouble you may have had with this document to sam@hocevar.net. You may then carry on to the next section: [[additional tips|Tutorial-5-of-5:-additional-tips]].
-
-[f1]: http://mathurl.com/ydxyrfu9.png "\max_{y \in [0, \pi^2/4]}{\dfrac{\bigg\lvert\dfrac{\sin(\sqrt{y})}{\sqrt{y}} - Q(y)\bigg\rvert}{\dfrac{1}{|\sqrt{y}|}}} = E"
-[f2]: http://mathurl.com/yc3dqpjt.png "\max_{y \in [0, \pi^2/4]}{\dfrac{\bigg\lvert\dfrac{\sin(\sqrt{y})}{\sqrt{y}} - 1 - yR(y)\bigg\rvert}{\dfrac{1}{|\sqrt{y}|}}} = E"
-[f3]: http://mathurl.com/yd3mhfpx.png "\max_{y \in [0, \pi^2/4]}{\dfrac{\bigg\lvert\dfrac{\sin(\sqrt{y})-\sqrt{y}}{y\sqrt{y}} - R(y)\bigg\rvert}{\dfrac{1}{|y\sqrt{y}|}}} = E"
-
