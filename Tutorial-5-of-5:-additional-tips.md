@@ -33,13 +33,13 @@ There are cases when you should expect the Remez algorithm to potentially perfor
  * sometimes even when the function is not [analytic](http://en.wikipedia.org/wiki/Analytic_function)
 
 There are cases where you should not try to use the Remez algorithm at all:
- * when the **source** range is not finite, *e.g.* $\[0,+\inf\]$
- * when the **destination** range is not finite, *e.g.* $\log(x)$ tends to $-\inf$ near 0
+ * when the **source** range is not finite, *e.g.* $\[0,+\infty\]$
+ * when the **destination** range is not finite, *e.g.* $\log(x)$ tends to $-\infty$ near 0
  * when the function to approximate has an infinite derivative at a point contained in or near the approximation range, *e.g.* $\sqrt{x}$ or $\sqrt[3]{x}$ in 0
 
 ## What if I want to use Remez anyway?
 
-If you need to approximate a function $f(x)$ over $\[a,+\inf\]$ and for some reason you want to use the Remez exchange algorithm, you can still through a change of variable: $y = 1/x$. The function to approximate becomes $f(\frac{1}{y})$ and the new range is $\[0,\frac{1}{a}\]$ (see [[“changing variables”|Tutorial-3-of-5:-changing-variables-for-simpler-polynomials]] for how to deal with $\frac{1}{x}$ in 0). The minimax polynomial will use $\frac{1}{x}$ as its variable; please be aware that computing $\frac{1}{x}$ at runtime may be expensive.
+If you need to approximate a function $f(x)$ over $\[a,+\infty\]$ and for some reason you want to use the Remez exchange algorithm, you can still through a change of variable: $y = 1/x$. The function to approximate becomes $f(1/y)$ and the new range is $\[0,1/a\]$ (see [[“changing variables”|Tutorial-3-of-5:-changing-variables-for-simpler-polynomials]] for how to deal with $1/x$ in 0). The minimax polynomial will use $1/x$ as its variable; please be aware that computing $1/x$ at runtime may be expensive.
 
 ## Conclusion
 
