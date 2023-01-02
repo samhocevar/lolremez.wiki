@@ -1,30 +1,30 @@
 In the [[previous section|Tutorial-1-of-5:-exp(x)-the-quick-way]], we saw that `lolremez` looked for a polynomial *P(x)* and the smallest error value *E* such that:
 
-![f1]
+$$\max_{x \in [-1, 1]}{\big\vert f(x) - P(x)\big\vert} = E$$
 
-Where *f(x) = exp(x)*.
+Where $f(x) = e^{x}$.
 
 A look at the error graph indicates that the error values in -1 and 1 are the same but the **relative error** values are not: it is about 0.15% for -1 whereas it is about 0.02% for 1.
 
 ## Representing the relative error mathematically
 
-We actually want a polynomial *P(x)* and the smallest error value *E* such that:
+We actually want a polynomial $P(x)$ and the smallest error value $E$ such that:
 
-![f2]
+$$\max_{x \in [-1, 1]}{\bigg\lvert\dfrac{\exp(x) - P(x)}{\exp(x)}\bigg\rvert} = E$$
 
 Fortunately `lolremez` is able to find such a polynomial, too.
 
 ## Invocation
 
 ```sh
-lolremez -d 4 -r -1:1 "exp(x)" "exp(x)"
+lolremez --degree 4 --range -1:1 "exp(x)" "exp(x)"
 ```
 
 See the subtle change? `exp(x)` is now passed twice; the second argument is called the **weight function**. We are now minimising the following expression:
 
-![f3]
+$$\max_{x \in [-1, 1]}{\dfrac{\big\lvert f(x) - P(x)\big\rvert}{\big\lvert g(x)\big\rvert}} = E$$
 
-Where *f(x) = exp(x)*, just like before, and *g(x) = exp(x)*.
+Where $f(x) = e^{x}$, just like before, and $g(x) = e^{x}$.
 
 After all the iterations the output should be as follows:
 
@@ -60,8 +60,3 @@ We accomplished our goal: **the relative error is minimised**; it is about 0.05%
 You should now be able to weigh your error function to control the final error curve of the minimax polynomial!
 
 Please report any trouble you may have had with this document to sam@hocevar.net. You may then carry on to the next section: [[changing variables for simpler polynomials|Tutorial-3-of-5:-changing-variables-for-simpler-polynomials]].
-
-[f1]: http://mathurl.com/ycjwka7r.png "\max_{x \in [-1, 1]}{\big\vert f(x) - P(x)\big\vert} = E"
-[f2]: http://mathurl.com/y96ol9qx.png "\max_{x \in [-1, 1]}{\bigg\lvert\dfrac{\exp(x) - P(x)}{\exp(x)}\bigg\rvert} = E"
-[f3]: http://mathurl.com/y9e9aln9.png "\max_{x \in [-1, 1]}{\dfrac{\big\lvert f(x) - P(x)\big\rvert}{\big\lvert g(x)\big\rvert}} = E"
-
