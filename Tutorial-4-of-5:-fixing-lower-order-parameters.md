@@ -65,7 +65,8 @@ We can therefore write the corresponding C++ function:
 ```cpp
 float fastsin2(float x)
 {
-    return x + x * f(x * x);
+    float x2 = x * x;
+    return x + x * x2 * f(x2);
 }
 ```
 
